@@ -1,0 +1,392 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Estedad";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/estedad/files/estedad-arabic-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "Estedad";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/estedad/files/estedad-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --font-sans: "Inter", "Estedad", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-paper: #ffffff;
+  --color-card: #d8d5cc;
+  --color-ink: #171719;
+  --color-sand: #a99a86;
+  --color-clay: #756052;
+  --color-umber: #474440;
+  --color-gold: #e3d1a5;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #ffffff;
+  color: #171719;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+  /* a phone: no pull-to-refresh / rubber-band, no grey flash on tap, no long-press callout on the board */
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* the Farsi interface is set in Estedad (the cards keep their own fonts: see CardView) */
+html.lang-fa,
+html.lang-fa body,
+html.lang-fa #root {
+  font-family: "Estedad", "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: normal;
+}
+
+/* Arabic-script letters join each other: no letter-spacing, no capitals in the Farsi interface (the card text is not touched) */
+html.lang-fa :where(*):not(textarea):not([data-card] *) {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* the board itself is not selectable, but text boxes are (iOS refuses to edit inside user-select: none) */
+.card-text,
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+textarea,
+button {
+  font-family: inherit;
+}
+
+.card-text {
+  scrollbar-width: none;
+}
+.card-text::-webkit-scrollbar {
+  display: none;
+}
+
+.chrome-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #d8d5cc;
+  background: #ffffff;
+  color: #474440;
+  font-size: 12.5px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.chrome-btn:hover {
+  background: #d8d5cc;
+  border-color: #a99a86;
+}
+.chrome-btn[data-on="true"] {
+  background: #474440;
+  border-color: #474440;
+  color: #d8d5cc;
+}
+
+.kbd {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #474440;
+  color: #d8d5cc;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.35s ease both;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid #d8d5cc;
+  border-top-color: #474440;
+  animation: spin 0.8s linear infinite;
+}
+
+.grp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(216, 213, 204, 0.12);
+  color: #d8d5cc;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.grp-btn:hover {
+  background: rgba(216, 213, 204, 0.28);
+}
+.grp-wide {
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@keyframes caret-blink {
+  0%, 55% {
+    opacity: 1;
+  }
+  56%, 100% {
+    opacity: 0;
+  }
+}
+.caret-blink {
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+
+@keyframes mic-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+.mic-pulse {
+  animation: mic-pulse 2s ease-out infinite;
+}
+
+.card-text::selection {
+  background: transparent;
+}
+
+/* touch / mouse: the round buttons around cards are small, but their touch target is not (an invisible 6 px margin all round) */
+.hit-pad {
+  position: fixed;
+}
+.hit-pad::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+}
+
+/* a press held on the board (it picks a card, or starts a selection frame): a ring that opens where the finger is */
+@keyframes hold-pop {
+  from {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+.hold-pop {
+  animation: hold-pop 0.5s ease-out both;
+}
+
+/* the microphone button: while it is held, a ring closes around it — at the end the language switches */
+@keyframes hold-ring {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.hold-ring {
+  animation: hold-ring var(--hold-ms, 450ms) linear both;
+}
+
+/* a group's title tag rising to the link button's line when the group is selected */
+@keyframes title-rise {
+  from {
+    transform: translateY(var(--rise-d, 0px));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.title-rise {
+  animation: title-rise 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* the Airboard button of the main menu: it floats, very gently */
+@keyframes airboard-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.airboard-float {
+  animation: airboard-float 4.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .airboard-float {
+    animation: none;
+  }
+}
+
+/* touch / mouse: a little ring that opens, at once, where an empty place of the board was tapped or clicked */
+@keyframes tap-ripple {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+.tap-ripple {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  background: radial-gradient(circle, color-mix(in srgb, currentColor 26%, transparent) 0%, transparent 70%);
+  animation: tap-ripple 0.46s cubic-bezier(0.1, 0.7, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+/* the menu's round buttons drop in one after the other */
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.drop-in {
+  animation: drop-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop-in {
+    animation: none;
+  }
+}
+
+
+/* dark mode: the menus and dialogs turn dark together with the board (the class is on the page: see App) */
+html.dark-ui .menu-backdrop {
+  background-color: rgba(23, 23, 25, 0.82);
+}
+html.dark-ui .menu-panel {
+  background: #26262a !important;
+  color: #d8d5cc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), 0 40px 80px -30px rgba(0, 0, 0, 0.85) !important;
+}
+html.dark-ui .menu-panel .text-ink {
+  color: #ecebe5;
+}
+html.dark-ui .menu-panel .text-umber {
+  color: #d8d5cc;
+}
+html.dark-ui .menu-panel .text-clay {
+  color: #b9ab9b;
+}
+html.dark-ui .menu-panel [class*="bg-white/"] {
+  background-color: rgba(216, 213, 204, 0.08);
+}
+html.dark-ui .menu-panel [class*="border-white/"] {
+  border-color: rgba(216, 213, 204, 0.16);
+}
+html.dark-ui .menu-panel .border-sand,
+html.dark-ui .menu-panel [class*="border-umber"] {
+  border-color: rgba(216, 213, 204, 0.4);
+}
+/* (filled buttons and chips: light on the dark panel, with dark letters) */
+html.dark-ui .menu-panel .bg-umber,
+html.dark-ui .menu-panel .bg-ink {
+  background-color: #d8d5cc;
+}
+html.dark-ui .menu-panel .bg-umber.text-card,
+html.dark-ui .menu-panel .bg-ink.text-card,
+html.dark-ui .menu-panel .bg-umber .text-card,
+html.dark-ui .menu-panel .bg-ink .text-card {
+  color: #171719;
+}
+/* the walkthrough offer is a dark panel already: it just goes a shade darker, and its button stays light */
+html.dark-ui .menu-panel-dark {
+  background: #26262a !important;
+}
+html.dark-ui .menu-panel-dark .text-card {
+  color: #d8d5cc;
+}
+html.dark-ui .menu-panel-dark .bg-card {
+  background-color: #d8d5cc;
+}
+html.dark-ui .menu-panel-dark .bg-card.text-ink {
+  color: #171719;
+}
+
+/* a new card grows in from 60 % and fades in: the voice button of a card that has just been selected appears the same way */
+@keyframes voice-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.voice-pop {
+  animation: voice-pop 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
